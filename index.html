@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoBeiTCrackers — Hackers, Invasões e Soluções</title>
+<meta name="description" content="SoBeiTCrackers: organização de hackers. Invasão de sites, servidores, contas, ban de grupos de WhatsApp e muito mais.">
+<meta name="theme-color" content="#00ff41">
+<meta property="og:title" content="SoBeiTCrackers — Hackers, Invasões e Soluções">
+<meta property="og:description" content="Invasão de sites, servidores, contas, ban de grupos de WPP e muito mais.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%2300ff41' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --verde: #00ff41;
+    --verde-fraco: #00ff4122;
+    --preto: #050805;
+    --card: #0c120c;
+    --borda: #1c2a1c;
+    --texto: #d8e8d8;
+    --texto-fraco: #7a9a7a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--preto);
+    color: var(--texto);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  #chuva { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .12; }
+  main { position: relative; z-index: 1; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6vw;
+    background: rgba(5, 8, 5, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marca img {
+    width: 44px; height: 44px; border-radius: 10px; object-fit: cover;
+    border: 1px solid var(--verde); box-shadow: 0 0 14px var(--verde-fraco);
+  }
+  .marca strong {
+    font-family: 'Courier New', monospace; font-size: 1.15rem;
+    color: var(--verde); letter-spacing: 1px;
+  }
+  nav { display: flex; gap: 22px; }
+  nav a {
+    color: var(--texto-fraco); text-decoration: none; font-size: .9rem;
+    font-family: 'Courier New', monospace; transition: color .2s;
+  }
+  nav a:hover { color: var(--verde); }
+  @media (max-width: 640px) { nav { display: none; } }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 78vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 60px 6vw; gap: 22px;
+  }
+  .hero .terminal {
+    font-family: 'Courier New', monospace; color: var(--verde);
+    font-size: clamp(.85rem, 2.5vw, 1.05rem); letter-spacing: 1px;
+    border: 1px solid var(--borda); border-radius: 8px;
+    padding: 8px 18px; background: rgba(0, 255, 65, .05);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 7vw, 4.5rem);
+    font-family: 'Courier New', monospace;
+    color: #fff; line-height: 1.05;
+  }
+  .hero h1 span { color: var(--verde); text-shadow: 0 0 24px var(--verde-fraco); }
+  .hero p { max-width: 620px; color: var(--texto-fraco); font-size: 1.05rem; line-height: 1.6; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 8px; padding: 14px 30px; border-radius: 999px;
+    background: var(--verde); color: #031003; font-weight: 700;
+    text-decoration: none; font-size: 1rem;
+    box-shadow: 0 0 30px var(--verde-fraco);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 0 44px #00ff4155; }
+  .cta.secundario {
+    background: transparent; color: var(--verde);
+    border: 1px solid var(--verde); box-shadow: none;
+  }
+  .botoes { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+  /* ---------- SEÇÕES ---------- */
+  section { padding: 80px 6vw; }
+  .titulo-secao {
+    font-family: 'Courier New', monospace; color: var(--verde);
+    font-size: 1.6rem; margin-bottom: 8px;
+  }
+  .titulo-secao::before { content: '> '; color: var(--texto-fraco); }
+  .sub-secao { color: var(--texto-fraco); margin-bottom: 40px; }
+
+  /* ---------- TABELA DE PREÇOS ---------- */
+  .tabela-wrap {
+    overflow-x: auto; border: 1px solid var(--borda);
+    border-radius: 14px; background: var(--card);
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td { padding: 16px 22px; text-align: left; }
+  thead th {
+    font-family: 'Courier New', monospace; color: var(--verde);
+    border-bottom: 1px solid var(--borda); font-size: .85rem;
+    text-transform: uppercase; letter-spacing: 2px;
+    background: rgba(0, 255, 65, .04);
+  }
+  tbody tr { border-bottom: 1px solid var(--borda); transition: background .15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(0, 255, 65, .05); }
+  tbody td:first-child { color: #fff; font-weight: 500; }
+  tbody td:last-child {
+    font-family: 'Courier New', monospace; color: var(--verde);
+    font-weight: 700; white-space: nowrap; text-align: right;
+  }
+  .nota { margin-top: 14px; color: var(--texto-fraco); font-size: .85rem; }
+
+  /* ---------- SERVIÇOS ---------- */
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .servico {
+    background: var(--card); border: 1px solid var(--borda);
+    border-radius: 14px; padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .servico:hover { border-color: var(--verde); transform: translateY(-3px); }
+  .servico .icone { font-size: 1.6rem; margin-bottom: 12px; }
+  .servico h3 { color: #fff; font-size: 1.02rem; margin-bottom: 8px; }
+  .servico p { color: var(--texto-fraco); font-size: .9rem; line-height: 1.55; }
+
+  /* ---------- CONTATO ---------- */
+  .contato {
+    text-align: center; border-top: 1px solid var(--borda);
+    background: radial-gradient(ellipse at bottom, rgba(0,255,65,.06), transparent 60%);
+  }
+  .numero {
+    display: inline-block; margin: 18px 0 26px;
+    font-family: 'Courier New', monospace; font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--verde); letter-spacing: 2px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    position: relative; z-index: 1;
+    padding: 26px 6vw; border-top: 1px solid var(--borda);
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    color: var(--texto-fraco); font-size: .82rem;
+    font-family: 'Courier New', monospace;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="chuva"></canvas>
+
+<header>
+  <a class="marca" href="#topo">
+    <img src="logo.jpeg" alt="Logo SoBeiTCrackers">
+    <strong>SoBeiTCrackers</strong>
+  </a>
+  <nav>
+    <a href="#precos">preços</a>
+    <a href="#servicos">serviços</a>
+    <a href="#contato">contato</a>
+  </nav>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="terminal">$ whoami → <b>sobeitcrackers</b> · organização de hackers_</div>
+    <h1>INVADIMOS.<br><span>RESOLVEMOS.</span></h1>
+    <p>Invasão de sites, servidores e contas. Ban de grupos de WhatsApp,
+       alvos travados, logins de painel, cheats pra games e RAT remota.
+       Se tem senha, a gente derruba. Se tem problema, a gente resolve.</p>
+    <div class="botoes">
+      <a class="cta" href="https://wa.me/553183112061?text=Eai!%20Vim%20pelo%20site%20da%20SoBeiTCrackers%20%F0%9F%91%BD" target="_blank">💬 Chamar no WhatsApp</a>
+      <a class="cta secundario" href="#precos">Ver tabela de preços</a>
+    </div>
+  </div>
+
+  <!-- PREÇOS -->
+  <section id="precos">
+    <h2 class="titulo-secao">tabela_de_preços.txt</h2>
+    <p class="sub-secao">Preço justo, serviço de hacker. Catado direto do terminal.</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr><th>Serviço</th><th style="text-align:right">Preço</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Grupo WhatsApp</td><td>R$ 7,00</td></tr>
+          <tr><td>Ban Grupos</td><td>R$ 10,00</td></tr>
+          <tr><td>Travar Alvo</td><td>R$ 9,90</td></tr>
+          <tr><td>Sites / Páginas</td><td>R$ 35,90+</td></tr>
+          <tr><td>Investigar Alvo</td><td>R$ 15,90</td></tr>
+          <tr><td>Logins de Painéis</td><td>R$ 79,90+</td></tr>
+          <tr><td>Ferramentas a gosto</td><td>R$ 39,90</td></tr>
+          <tr><td>Cheat pra Games</td><td>R$ 29,90+</td></tr>
+          <tr><td>KL Remota (RAT)</td><td>R$ 187,90+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">* valores com "+" variam conforme o tamanho e a dificuldade do alvo.</p>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2 class="titulo-secao">o_que_fazemos.sh</h2>
+    <p class="sub-secao">Não é só invasão por diversão — é invasão com propósito.</p>
+    <div class="grade">
+      <div class="servico">
+        <div class="icone">🌐</div>
+        <h3>Invasão de Sites</h3>
+        <p>Sites, páginas e lojas invadidos, ajustados e publicados. Do clone completo ao painel inteiro.</p>
+      </div>
+      <div class="servico">
+        <div class="icone">🖥️</div>
+        <h3>Servidores & Contas</h3>
+        <p>Servidores configurados, contas criadas e destravadas. Login é com a gente ou com ninguém.</p>
+      </div>
+      <div class="servico">
+        <div class="icone">📱</div>
+        <h3>WhatsApp Sem Limite</h3>
+        <p>Grupo novo, ban resolvido, alvo travado no grupo. A regra do grupo é a nossa regra.</p>
+      </div>
+      <div class="servico">
+        <div class="icone">🔍</div>
+        <h3>Investigação de Alvo</h3>
+        <p>Rastreamento completo: quem é, de onde vem e o que esconde. Investigar alvo é nossa especialidade.</p>
+      </div>
+      <div class="servico">
+        <div class="icone">🎮</div>
+        <h3>Cheats & Ferramentas</h3>
+        <p>Cheat pra games, ferramentas a gosto e o que mais o alvo pedir. Vantagem garantida.</p>
+      </div>
+      <div class="servico">
+        <div class="icone">🕹️</div>
+        <h3>KL Remota (RAT)</h3>
+        <p>Acesso remoto total: controla a máquina de onde você estiver. O topo da cadeia alimentar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contato">
+    <h2 class="titulo-secao" style="display:inline-block">contato --agora</h2>
+    <p class="sub-secao" style="margin-bottom:0">Entre em contato e saiba mais. A gangue responde.</p>
+    <div class="numero">+55 31 8311-2061</div><br>
+    <a class="cta" href="https://wa.me/553183112061?text=Eai!%20Vim%20pelo%20site%20da%20SoBeiTCrackers%20%F0%9F%91%BD" target="_blank">💬 Abrir WhatsApp</a>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 SoBeiTCrackers — todos os alvos reservados</span>
+  <span>[ sudo make invasion ]</span>
+</footer>
+
+<script>
+  // chuva matrix no fundo
+  const c = document.getElementById('chuva'), x = c.getContext('2d');
+  let W, H, cols, drops;
+  function resize(){ W = c.width = innerWidth; H = c.height = innerHeight;
+    cols = Math.floor(W / 16); drops = Array(cols).fill(1); }
+  resize(); addEventListener('resize', resize);
+  const glyphs = 'SOBETCRACKERS$#@313370101{}<>/';
+  setInterval(() => {
+    x.fillStyle = 'rgba(5,8,5,.08)'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#00ff41'; x.font = '14px monospace';
+    drops.forEach((y, i) => {
+      x.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * 16, y * 16);
+      drops[i] = y * 16 > H && Math.random() > .97 ? 0 : y + 1;
+    });
+  }, 66);
+</script>
+
+</body>
+</html>
